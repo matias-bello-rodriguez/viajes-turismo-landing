@@ -1,69 +1,55 @@
-import { useState, type FormEvent } from "react";
 import { Badge } from "./components/ui/badge";
-import { Button, ButtonLink } from "./components/ui/button";
+import { ButtonLink } from "./components/ui/button";
 import { Card, CardContent, CardDescription, CardTitle } from "./components/ui/card";
-import { Input } from "./components/ui/input";
 import { Container, Section } from "./components/ui/section";
 
+// Real facts from the public Facebook group (logged-out view, 2026-12-31).
 const GROUP_URL = "https://www.facebook.com/groups/1383047322196601/";
-const img = (id: string, w = 800) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`;
+const NAME = "Viajes Turismo S.C.";
+
+const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 const nav = [
-  ["Destinos", "#destinos"],
-  ["Beneficios", "#beneficios"],
-  ["Testimonios", "#testimonios"],
+  ["Recorridos", "#recorridos"],
+  ["Nosotros", "#nosotros"],
   ["Preguntas", "#faq"],
 ];
 
-const destinos = [
-  { nombre: "Machu Picchu", pais: "Perú", tag: "Aventura", img: "photo-1587595431973-160d0d94add1", texto: "La ciudadela inca entre montañas: trekking, historia y paisajes que no se olvidan." },
-  { nombre: "Río de Janeiro", pais: "Brasil", tag: "Playa", img: "photo-1483729558449-99ef09a8c325", texto: "Playas icónicas, samba y vistas desde el Pan de Azúcar y el Cristo Redentor." },
-  { nombre: "París", pais: "Francia", tag: "Cultura", img: "photo-1502602898657-3e91760cbb34", texto: "Museos, cafés y paseos junto al Sena. Tips para recorrerla sin gastar de más." },
-  { nombre: "Barcelona", pais: "España", tag: "Ciudad", img: "photo-1583422409516-2895a77efded", texto: "Gaudí, tapas y Mediterráneo. Rutas armadas por miembros del grupo." },
-  { nombre: "Santorini", pais: "Grecia", tag: "Romántico", img: "photo-1570077188670-e3a8d69ac5ff", texto: "Atardeceres en Oía, casas blancas y aguas turquesas en el Egeo." },
-  { nombre: "Caribe", pais: "Varios destinos", tag: "Relax", img: "photo-1507525428034-b723cf961d3e", texto: "All inclusive, islas y arena blanca: comparamos opciones y temporadas." },
+const datos = [
+  ["1,3 mil", "miembros en el grupo"],
+  ["2022", "año de creación"],
+  ["Público", "cualquiera puede verlo"],
+  ["🇨🇱", "viajes por todo Chile"],
 ];
 
-const beneficios = [
-  { icono: "💸", titulo: "Ofertas y promociones", texto: "Vuelos baratos, paquetes y descuentos que comparte la comunidad apenas aparecen." },
-  { icono: "🗺️", titulo: "Itinerarios reales", texto: "Rutas probadas por otros viajeros, con presupuestos y tiempos realistas." },
-  { icono: "🤝", titulo: "Comunidad que ayuda", texto: "Preguntá lo que necesites: documentación, seguros, transporte o dónde comer." },
-  { icono: "📸", titulo: "Inspiración diaria", texto: "Fotos y experiencias de miembros que te van a dar ganas de armar la valija." },
+// ponytail: reference regions only; the group's real departures/prices aren't visible logged-out.
+const zonas = [
+  { zona: "Norte", lugar: "Valle de la Luna, San Pedro de Atacama", img: "/img/norte-valle-de-la-luna.jpg", texto: "Desierto, salares y cielos limpios en el norte grande." },
+  { zona: "Centro", lugar: "Valparaíso", img: "/img/centro-valparaiso.jpg", texto: "Puerto, cerros y patrimonio en la costa central." },
+  { zona: "Sur", lugar: "Pucón y Volcán Villarrica", img: "/img/sur-villarrica.jpg", texto: "Lagos, volcanes y bosques de La Araucanía." },
+  { zona: "Austral", lugar: "Torres del Paine", img: "/img/austral-torres-del-paine.jpg", texto: "Las torres y los cuernos de la Patagonia chilena.", top: true },
 ];
 
-const testimonios = [
-  { nombre: "Lucía M.", ciudad: "Buenos Aires", texto: "Gracias al grupo encontré un vuelo a Cusco a mitad de precio y armé todo el itinerario con los consejos de otros miembros." },
-  { nombre: "Carlos R.", ciudad: "Montevideo", texto: "Hice mi primer viaje solo a Europa. Las recomendaciones de alojamiento y transporte me ahorraron muchísimo." },
-  { nombre: "Andrea P.", ciudad: "Santiago", texto: "Es un grupo muy respetuoso y activo. Siempre hay alguien que responde rápido y con buena onda." },
+const razones = [
+  { icono: "🚌", titulo: "Viajes en bus", texto: "Recorremos Chile por tierra, en buses de turismo como el de nuestra foto de portada." },
+  { icono: "🇨🇱", titulo: "De norte a sur", texto: "Viajes de turismo a lo largo de Chile: norte, centro, sur y zona austral." },
+  { icono: "📣", titulo: "Salidas en el grupo", texto: "Las fechas, recorridos y precios de cada viaje se publican directamente en el grupo." },
+  { icono: "👥", titulo: "Comunidad abierta", texto: "Un grupo público con 1,3 mil miembros. Unirse es gratis." },
 ];
 
 const faqs = [
-  { q: "¿Unirme al grupo tiene algún costo?", a: "No. Viajes Turismo es un grupo público y gratuito de Facebook. Solo necesitás una cuenta de Facebook para unirte." },
-  { q: "¿Qué tipo de publicaciones se comparten?", a: "Ofertas de viaje, consultas, itinerarios, fotos, reseñas de alojamientos y experiencias de viaje de los miembros." },
-  { q: "¿Puedo publicar mis propias consultas?", a: "¡Claro! La comunidad está para ayudarse. Te pedimos respetar las reglas del grupo y evitar el spam." },
-  { q: "¿El grupo vende paquetes turísticos?", a: "El grupo es un espacio de comunidad. Si alguien comparte una oferta, te recomendamos verificar siempre la agencia o el proveedor antes de pagar." },
+  { q: `¿Qué es ${NAME}?`, a: "Un grupo público de Facebook dedicado a viajes de turismo a lo largo de Chile, creado el 13 de marzo de 2022." },
+  { q: "¿Tiene costo unirse?", a: "No. Es un grupo público: cualquier persona puede ver lo que se publica y unirse gratis con su cuenta de Facebook." },
+  { q: "¿Dónde veo las fechas y precios de los viajes?", a: "Se publican en el grupo. Únete y revisa las publicaciones, o deja tu consulta directamente allí." },
+  { q: "¿Cómo contacto a los organizadores?", a: "A través del grupo de Facebook: publica tu consulta en el grupo o escribe a su administración." },
 ];
 
-const initials = (n: string) => n.split(" ").map((p) => p[0]).join("");
-
-function Newsletter() {
-  const [sent, setSent] = useState(false);
-  // ponytail: no backend; the form only confirms locally. Wire to a mailing service when one exists.
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    setSent(true);
-  };
-  if (sent) return <p role="status" className="text-brand-100">¡Gracias! Te avisaremos de las mejores ofertas.</p>;
-  return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-3 sm:flex-row">
-      <label htmlFor="email" className="sr-only">
-        Correo electrónico
-      </label>
-      <Input id="email" type="email" required placeholder="tu@correo.com" autoComplete="email" />
-      <Button type="submit">Suscribirme</Button>
-    </form>
-  );
-}
+const creditos = [
+  ["Valle de la Luna", "Carlos Teixidor Cadenas", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:El_Valle_de_la_Luna_(Chile).jpg"],
+  ["Valparaíso", "Fflemingl", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Intendencia3.JPG"],
+  ["Volcán Villarrica", "idobi", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Villarrica.jpg"],
+  ["Torres del Paine", "Karen Chan 16 y Miguel.v", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Torres_del_Paine_y_cuernos_del_Paine,_montaje.jpg"],
+];
 
 export default function App() {
   return (
@@ -75,7 +61,7 @@ export default function App() {
       <header className="absolute inset-x-0 top-0 z-20">
         <Container className="flex h-20 items-center justify-between">
           <a href="#" className="text-xl font-extrabold text-white">
-            ✈️ Viajes Turismo
+            🚌 {NAME}
           </a>
           <nav aria-label="Principal" className="hidden gap-8 md:flex">
             {nav.map(([label, href]) => (
@@ -84,64 +70,74 @@ export default function App() {
               </a>
             ))}
           </nav>
-          <ButtonLink href={GROUP_URL} target="_blank" rel="noopener noreferrer" size="sm" variant="secondary">
+          <ButtonLink href={GROUP_URL} {...ext} size="sm" variant="secondary">
             Únete al grupo
           </ButtonLink>
         </Container>
       </header>
 
       <main id="contenido">
-        {/* Hero */}
         <section
           aria-labelledby="hero-titulo"
           className="relative flex min-h-[90vh] items-center bg-brand-700 bg-cover bg-center"
-          style={{ backgroundImage: `linear-gradient(to bottom right, rgb(21 94 117 / .85), rgb(249 115 22 / .55)), url(${img("photo-1507525428034-b723cf961d3e", 1920)})` }}
+          style={{ backgroundImage: "linear-gradient(to right, rgb(15 23 42 / .85), rgb(15 23 42 / .35)), url(/img/portada-grupo.jpg)" }}
         >
           <Container className="py-32 text-white">
-            <Badge className="bg-white/20 text-white backdrop-blur">Más de 1.300 viajeros en la comunidad</Badge>
+            <Badge className="bg-white/20 text-white backdrop-blur">Grupo público de Facebook · 1,3 mil miembros</Badge>
             <h1 id="hero-titulo" className="mt-6 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
-              Descubrí el mundo junto a otros viajeros
+              Viajes de turismo a lo largo de Chile 🇨🇱
             </h1>
             <p className="mt-6 max-w-xl text-lg text-white/90 sm:text-xl">
-              En <strong>Viajes Turismo</strong> compartimos destinos, ofertas, consejos e historias para que tu próximo viaje sea
-              inolvidable.
+              <strong>{NAME}</strong> reúne desde 2022 a viajeros que quieren recorrer Chile. Únete al grupo para enterarte de las
+              próximas salidas.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <ButtonLink href={GROUP_URL} target="_blank" rel="noopener noreferrer" size="lg">
+              <ButtonLink href={GROUP_URL} {...ext} size="lg">
                 Únete al grupo
               </ButtonLink>
-              <ButtonLink href="#destinos" size="lg" variant="outline">
-                Ver destinos
+              <ButtonLink href="#recorridos" size="lg" variant="outline">
+                Ver recorridos
               </ButtonLink>
             </div>
           </Container>
         </section>
 
+        <section aria-label="El grupo en cifras" className="border-b border-slate-200 bg-white">
+          <Container className="grid grid-cols-2 gap-6 py-10 text-center md:grid-cols-4">
+            {datos.map(([valor, label]) => (
+              <div key={label}>
+                <p className="text-3xl font-extrabold text-brand-700">{valor}</p>
+                <p className="mt-1 text-sm text-slate-600">{label}</p>
+              </div>
+            ))}
+          </Container>
+        </section>
+
         <Section
-          id="destinos"
-          eyebrow="Destinos destacados"
-          title="Los favoritos de la comunidad"
-          subtitle="Los lugares de los que más se habla en el grupo, con tips de quienes ya los visitaron."
+          id="recorridos"
+          eyebrow="Recorridos"
+          title="Chile de norte a sur"
+          subtitle="Algunos de los destinos que ofrece el país. Las salidas, fechas y precios vigentes se publican en el grupo."
         >
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {destinos.map((d) => (
-              <li key={d.nombre}>
-                <Card className="group h-full transition-shadow hover:shadow-xl">
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {zonas.map((z) => (
+              <li key={z.zona}>
+                <Card className="group flex h-full flex-col transition-shadow hover:shadow-xl">
                   <div className="aspect-[4/3] overflow-hidden bg-linear-to-br from-brand-500 to-sun-400">
                     <img
-                      src={img(d.img)}
-                      alt={`${d.nombre}, ${d.pais}`}
+                      src={z.img}
+                      alt={z.lugar}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${z.top ? "object-top" : ""}`}
                     />
                   </div>
-                  <CardContent>
-                    <div className="flex items-center justify-between gap-2">
-                      <CardTitle>{d.nombre}</CardTitle>
-                      <Badge>{d.tag}</Badge>
-                    </div>
-                    <p className="text-sm font-medium text-brand-600">{d.pais}</p>
-                    <CardDescription>{d.texto}</CardDescription>
+                  <CardContent className="flex flex-1 flex-col">
+                    <Badge className="self-start">{z.zona}</Badge>
+                    <CardTitle className="mt-3">{z.lugar}</CardTitle>
+                    <CardDescription className="flex-1">{z.texto}</CardDescription>
+                    <a href={GROUP_URL} {...ext} className="mt-4 text-sm font-semibold text-brand-600 hover:underline">
+                      Consultar salidas en el grupo →
+                    </a>
                   </CardContent>
                 </Card>
               </li>
@@ -150,50 +146,22 @@ export default function App() {
         </Section>
 
         <Section
-          id="beneficios"
-          eyebrow="Beneficios"
-          title="¿Por qué unirte a Viajes Turismo?"
-          subtitle="Una comunidad gratuita para viajar más, mejor y gastando menos."
+          id="nosotros"
+          eyebrow="Nosotros"
+          title={`¿Por qué unirte a ${NAME}?`}
+          subtitle="Una comunidad abierta para descubrir Chile viajando por tierra."
           className="bg-brand-50"
         >
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {beneficios.map((b) => (
-              <li key={b.titulo}>
+            {razones.map((r) => (
+              <li key={r.titulo}>
                 <Card className="h-full border-transparent">
                   <CardContent>
                     <span aria-hidden="true" className="flex size-12 items-center justify-center rounded-xl bg-sun-500/10 text-2xl">
-                      {b.icono}
+                      {r.icono}
                     </span>
-                    <CardTitle className="mt-4">{b.titulo}</CardTitle>
-                    <CardDescription>{b.texto}</CardDescription>
-                  </CardContent>
-                </Card>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section id="testimonios" eyebrow="Testimonios" title="Lo que dicen nuestros miembros">
-          <ul className="grid gap-6 md:grid-cols-3">
-            {testimonios.map((t) => (
-              <li key={t.nombre}>
-                <Card className="h-full">
-                  <CardContent>
-                    <figure>
-                      <p aria-label="5 de 5 estrellas" className="text-sun-500">
-                        ★★★★★
-                      </p>
-                      <blockquote className="mt-4 text-slate-700">“{t.texto}”</blockquote>
-                      <figcaption className="mt-6 flex items-center gap-3">
-                        <span aria-hidden="true" className="flex size-10 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">
-                          {initials(t.nombre)}
-                        </span>
-                        <span>
-                          <span className="block font-semibold text-slate-900">{t.nombre}</span>
-                          <span className="block text-sm text-slate-500">{t.ciudad}</span>
-                        </span>
-                      </figcaption>
-                    </figure>
+                    <CardTitle className="mt-4">{r.titulo}</CardTitle>
+                    <CardDescription>{r.texto}</CardDescription>
                   </CardContent>
                 </Card>
               </li>
@@ -220,10 +188,10 @@ export default function App() {
         <section aria-labelledby="cta-titulo" className="bg-linear-to-r from-brand-600 to-sun-500 py-20 text-center text-white">
           <Container>
             <h2 id="cta-titulo" className="text-3xl font-extrabold sm:text-4xl">
-              Tu próxima aventura empieza acá
+              ¿Listo para recorrer Chile?
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-lg text-white/90">Sumate gratis y empezá a planear con la comunidad.</p>
-            <ButtonLink href={GROUP_URL} target="_blank" rel="noopener noreferrer" size="lg" variant="secondary" className="mt-8">
+            <p className="mx-auto mt-4 max-w-xl text-lg text-white/90">Únete gratis al grupo y entérate de las próximas salidas.</p>
+            <ButtonLink href={GROUP_URL} {...ext} size="lg" variant="secondary" className="mt-8">
               Únete al grupo
             </ButtonLink>
           </Container>
@@ -233,8 +201,8 @@ export default function App() {
       <footer className="bg-slate-900 py-14 text-slate-300">
         <Container className="grid gap-10 md:grid-cols-3">
           <div>
-            <p className="text-xl font-extrabold text-white">✈️ Viajes Turismo</p>
-            <p className="mt-3 text-sm">Comunidad de viajeros en Facebook para compartir destinos, ofertas y experiencias.</p>
+            <p className="text-xl font-extrabold text-white">🚌 {NAME}</p>
+            <p className="mt-3 text-sm">Viajes de turismo a lo largo de Chile 🇨🇱. Grupo público de Facebook creado en marzo de 2022.</p>
           </div>
           <nav aria-label="Pie de página">
             <p className="font-semibold text-white">Secciones</p>
@@ -247,20 +215,29 @@ export default function App() {
                 </li>
               ))}
               <li>
-                <a href={GROUP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                <a href={GROUP_URL} {...ext} className="hover:text-white">
                   Grupo de Facebook
                 </a>
               </li>
             </ul>
           </nav>
           <div>
-            <p className="font-semibold text-white">Recibí ofertas de viaje</p>
-            <p className="mb-4 mt-3 text-sm">Las mejores promociones, directo a tu correo.</p>
-            <Newsletter />
+            <p className="font-semibold text-white">Créditos de imágenes</p>
+            <ul className="mt-3 space-y-1 text-xs text-slate-400">
+              <li>Portada: foto publicada por el grupo {NAME} en Facebook.</li>
+              {creditos.map(([lugar, autor, lic, url]) => (
+                <li key={lugar}>
+                  <a href={url} {...ext} className="hover:text-white">
+                    {lugar}
+                  </a>
+                  : {autor}, {lic}, vía Wikimedia Commons.
+                </li>
+              ))}
+            </ul>
           </div>
         </Container>
         <Container className="mt-12 border-t border-slate-800 pt-6 text-sm text-slate-500">
-          © {new Date().getFullYear()} Viajes Turismo. Sitio no afiliado a Meta Platforms, Inc.
+          © {new Date().getFullYear()} {NAME}. Sitio no afiliado a Meta Platforms, Inc.
         </Container>
       </footer>
     </>
