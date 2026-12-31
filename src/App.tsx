@@ -3,52 +3,52 @@ import { ButtonLink } from "./components/ui/button";
 import { Card, CardContent, CardDescription, CardTitle } from "./components/ui/card";
 import { Container, Section } from "./components/ui/section";
 
-// Real facts from the public Facebook group (logged-out view, 2026-12-31).
+// All data below comes from the organizer's own posts in the public Facebook group (read 2026-12-31).
 const GROUP_URL = "https://www.facebook.com/groups/1383047322196601/";
 const NAME = "Viajes Turismo S.C.";
+const PHONE = "+56 9 8697 9736"; // "Reservas al" on the organizer's Nevados de Chillán flyer
+const WHATSAPP_URL = `https://wa.me/56986979736?text=${encodeURIComponent("Hola, quiero consultar por las próximas salidas de Viajes Turismo S.C.")}`;
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 const nav = [
-  ["Recorridos", "#recorridos"],
+  ["Salidas", "#salidas"],
   ["Nosotros", "#nosotros"],
   ["Preguntas", "#faq"],
+  ["Contacto", "#contacto"],
 ];
 
 const datos = [
   ["1,3 mil", "miembros en el grupo"],
-  ["2022", "año de creación"],
-  ["Público", "cualquiera puede verlo"],
-  ["🇨🇱", "viajes por todo Chile"],
+  ["Desde 2022", "organizando viajes"],
+  ["$10.000", "pasajes desde"],
+  ["🇨🇱", "viajes por Chile"],
 ];
 
-// ponytail: reference regions only; the group's real departures/prices aren't visible logged-out.
-const zonas = [
-  { zona: "Norte", lugar: "Valle de la Luna, San Pedro de Atacama", img: "/img/norte-valle-de-la-luna.jpg", texto: "Desierto, salares y cielos limpios en el norte grande." },
-  { zona: "Centro", lugar: "Valparaíso", img: "/img/centro-valparaiso.jpg", texto: "Puerto, cerros y patrimonio en la costa central." },
-  { zona: "Sur", lugar: "Pucón y Volcán Villarrica", img: "/img/sur-villarrica.jpg", texto: "Lagos, volcanes y bosques de La Araucanía." },
-  { zona: "Austral", lugar: "Torres del Paine", img: "/img/austral-torres-del-paine.jpg", texto: "Las torres y los cuernos de la Patagonia chilena.", top: true },
+type Salida = { icono: string; tipo: string; titulo: string; fecha: string; precio: string; detalles: string[] };
+
+const salidas: Salida[] = [
+  { icono: "🏔️", tipo: "Nieve", titulo: "Nevados de Chillán", fecha: "4 de julio de 2026", precio: "$20.000", detalles: ["Salida a las 6:30 AM", "Salida desde CV Alto"] },
+  { icono: "🍲", tipo: "Fiesta costumbrista", titulo: "Estofado de San Juan, Santa Juana", fecha: "27 de junio de 2026", precio: "Consultar", detalles: ["Reservas por teléfono o WhatsApp"] },
+  { icono: "♨️", tipo: "Termas", titulo: "Termas de Manquecura", fecha: "Salida el 5 de junio de 2026", precio: "$160.000 por persona", detalles: ["Incluye hospedaje, alimentación y termas"] },
+  { icono: "🍇", tipo: "Fiesta costumbrista", titulo: "Fiesta de la Vendimia en Guarilihue", fecha: "Abril de 2026", precio: "$12.000 el pasaje", detalles: ["Artistas: Illapu", "Salida sábado a las 10:00 desde CV"] },
+  { icono: "🍶", tipo: "Fiesta costumbrista", titulo: "Fiesta de la Chicha en Florida", fecha: "4 de abril de 2026", precio: "$10.000 el pasaje", detalles: ["Salida 10:00 AM desde Lirquén", "Retorno 8:00 PM"] },
+  { icono: "♨️", tipo: "Termas", titulo: "Termas de Manquecura", fecha: "22 al 24 de agosto de 2025", precio: "$140.000", detalles: ["Una noche de estadía, dos almuerzos y una cena bailable", "Se repitió en septiembre de 2025"] },
 ];
 
 const razones = [
-  { icono: "🚌", titulo: "Viajes en bus", texto: "Recorremos Chile por tierra, en buses de turismo como el de nuestra foto de portada." },
-  { icono: "🇨🇱", titulo: "De norte a sur", texto: "Viajes de turismo a lo largo de Chile: norte, centro, sur y zona austral." },
-  { icono: "📣", titulo: "Salidas en el grupo", texto: "Las fechas, recorridos y precios de cada viaje se publican directamente en el grupo." },
-  { icono: "👥", titulo: "Comunidad abierta", texto: "Un grupo público con 1,3 mil miembros. Unirse es gratis." },
+  { icono: "🚌", titulo: "Viajes en bus", texto: "Paseos por el día y escapadas de fin de semana en bus de turismo." },
+  { icono: "🎉", titulo: "Fiestas costumbristas", texto: "Fiesta de la Chicha, Fiesta de la Vendimia, Estofado de San Juan y más." },
+  { icono: "♨️", titulo: "Termas y nieve", texto: "Escapadas a las Termas de Manquecura y a los Nevados de Chillán." },
+  { icono: "💬", titulo: "Reserva por WhatsApp", texto: `Consulta fechas, cupos y precios directamente al ${PHONE}.` },
 ];
 
 const faqs = [
-  { q: `¿Qué es ${NAME}?`, a: "Un grupo público de Facebook dedicado a viajes de turismo a lo largo de Chile, creado el 13 de marzo de 2022." },
-  { q: "¿Tiene costo unirse?", a: "No. Es un grupo público: cualquier persona puede ver lo que se publica y unirse gratis con su cuenta de Facebook." },
-  { q: "¿Dónde veo las fechas y precios de los viajes?", a: "Se publican en el grupo. Únete y revisa las publicaciones, o deja tu consulta directamente allí." },
-  { q: "¿Cómo contacto a los organizadores?", a: "A través del grupo de Facebook: publica tu consulta en el grupo o escribe a su administración." },
-];
-
-const creditos = [
-  ["Valle de la Luna", "Carlos Teixidor Cadenas", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:El_Valle_de_la_Luna_(Chile).jpg"],
-  ["Valparaíso", "Fflemingl", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Intendencia3.JPG"],
-  ["Volcán Villarrica", "idobi", "CC BY-SA 3.0", "https://commons.wikimedia.org/wiki/File:Villarrica.jpg"],
-  ["Torres del Paine", "Karen Chan 16 y Miguel.v", "CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Torres_del_Paine_y_cuernos_del_Paine,_montaje.jpg"],
+  { q: "¿Cómo reservo un viaje?", a: `Escríbenos por WhatsApp al ${PHONE} o deja tu consulta en el grupo de Facebook.` },
+  { q: "¿Desde dónde salen los viajes?", a: "Depende de cada salida. En los viajes publicados, las salidas han sido desde Lirquén y desde CV Alto." },
+  { q: "¿Cuánto cuestan?", a: "Los pasajes a fiestas costumbristas han costado entre $10.000 y $12.000, la nieve $20.000 y las escapadas a termas con alojamiento y comidas entre $140.000 y $160.000 por persona." },
+  { q: "¿Dónde veo las próximas salidas?", a: "Se publican en el grupo de Facebook. También puedes consultar por WhatsApp." },
+  { q: "¿Tiene costo unirse al grupo?", a: "No. Es un grupo público de Facebook: cualquier persona puede ver lo que se publica y unirse gratis." },
 ];
 
 export default function App() {
@@ -88,15 +88,14 @@ export default function App() {
               Viajes de turismo a lo largo de Chile 🇨🇱
             </h1>
             <p className="mt-6 max-w-xl text-lg text-white/90 sm:text-xl">
-              <strong>{NAME}</strong> reúne desde 2022 a viajeros que quieren recorrer Chile. Únete al grupo para enterarte de las
-              próximas salidas.
+              Paseos en bus a fiestas costumbristas, termas y nieve. Salidas desde Lirquén y CV Alto, con pasajes desde $10.000.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <ButtonLink href={GROUP_URL} {...ext} size="lg">
-                Únete al grupo
+              <ButtonLink href={WHATSAPP_URL} {...ext} size="lg">
+                Reservar por WhatsApp
               </ButtonLink>
-              <ButtonLink href="#recorridos" size="lg" variant="outline">
-                Ver recorridos
+              <ButtonLink href={GROUP_URL} {...ext} size="lg" variant="outline">
+                Únete al grupo
               </ButtonLink>
             </div>
           </Container>
@@ -114,30 +113,30 @@ export default function App() {
         </section>
 
         <Section
-          id="recorridos"
-          eyebrow="Recorridos"
-          title="Chile de norte a sur"
-          subtitle="Algunos de los destinos que ofrece el país. Las salidas, fechas y precios vigentes se publican en el grupo."
+          id="salidas"
+          eyebrow="Salidas recientes"
+          title="Nuestros últimos viajes"
+          subtitle="Viajes publicados en el grupo en 2025 y 2026. Para las próximas fechas y precios vigentes, consulta por WhatsApp o en el grupo."
         >
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {zonas.map((z) => (
-              <li key={z.zona}>
-                <Card className="group flex h-full flex-col transition-shadow hover:shadow-xl">
-                  <div className="aspect-[4/3] overflow-hidden bg-linear-to-br from-brand-500 to-sun-400">
-                    <img
-                      src={z.img}
-                      alt={z.lugar}
-                      loading="lazy"
-                      className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${z.top ? "object-top" : ""}`}
-                    />
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {salidas.map((s) => (
+              <li key={s.titulo + s.fecha}>
+                <Card className="flex h-full flex-col transition-shadow hover:shadow-xl">
+                  <div className="flex items-center justify-between bg-linear-to-br from-brand-600 to-sun-500 px-6 py-5 text-white">
+                    <span aria-hidden="true" className="text-4xl">
+                      {s.icono}
+                    </span>
+                    <span className="text-right text-sm font-semibold">{s.fecha}</span>
                   </div>
                   <CardContent className="flex flex-1 flex-col">
-                    <Badge className="self-start">{z.zona}</Badge>
-                    <CardTitle className="mt-3">{z.lugar}</CardTitle>
-                    <CardDescription className="flex-1">{z.texto}</CardDescription>
-                    <a href={GROUP_URL} {...ext} className="mt-4 text-sm font-semibold text-brand-600 hover:underline">
-                      Consultar salidas en el grupo →
-                    </a>
+                    <Badge className="self-start">{s.tipo}</Badge>
+                    <CardTitle className="mt-3">{s.titulo}</CardTitle>
+                    <ul className="mt-2 flex-1 space-y-1 text-sm text-slate-600">
+                      {s.detalles.map((d) => (
+                        <li key={d}>• {d}</li>
+                      ))}
+                    </ul>
+                    <p className="mt-4 text-lg font-extrabold text-sun-500">{s.precio}</p>
                   </CardContent>
                 </Card>
               </li>
@@ -148,8 +147,8 @@ export default function App() {
         <Section
           id="nosotros"
           eyebrow="Nosotros"
-          title={`¿Por qué unirte a ${NAME}?`}
-          subtitle="Una comunidad abierta para descubrir Chile viajando por tierra."
+          title={`¿Por qué viajar con ${NAME}?`}
+          subtitle="Una comunidad de viajeros que se organiza en el grupo desde marzo de 2022."
           className="bg-brand-50"
         >
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -185,15 +184,22 @@ export default function App() {
           </div>
         </Section>
 
-        <section aria-labelledby="cta-titulo" className="bg-linear-to-r from-brand-600 to-sun-500 py-20 text-center text-white">
+        <section id="contacto" aria-labelledby="cta-titulo" className="bg-linear-to-r from-brand-600 to-sun-500 py-20 text-center text-white">
           <Container>
             <h2 id="cta-titulo" className="text-3xl font-extrabold sm:text-4xl">
-              ¿Listo para recorrer Chile?
+              ¿Te sumas al próximo viaje?
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-lg text-white/90">Únete gratis al grupo y entérate de las próximas salidas.</p>
-            <ButtonLink href={GROUP_URL} {...ext} size="lg" variant="secondary" className="mt-8">
-              Únete al grupo
-            </ButtonLink>
+            <p className="mx-auto mt-4 max-w-xl text-lg text-white/90">
+              Reserva tu cupo por WhatsApp al <strong>{PHONE}</strong> o síguenos en el grupo para ver las nuevas salidas.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-4">
+              <ButtonLink href={WHATSAPP_URL} {...ext} size="lg" variant="secondary">
+                Escribir por WhatsApp
+              </ButtonLink>
+              <ButtonLink href={GROUP_URL} {...ext} size="lg" variant="outline">
+                Únete al grupo
+              </ButtonLink>
+            </div>
           </Container>
         </section>
       </main>
@@ -214,26 +220,23 @@ export default function App() {
                   </a>
                 </li>
               ))}
+            </ul>
+          </nav>
+          <div>
+            <p className="font-semibold text-white">Contacto</p>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li>
+                <a href={WHATSAPP_URL} {...ext} className="hover:text-white">
+                  WhatsApp: {PHONE}
+                </a>
+              </li>
               <li>
                 <a href={GROUP_URL} {...ext} className="hover:text-white">
                   Grupo de Facebook
                 </a>
               </li>
             </ul>
-          </nav>
-          <div>
-            <p className="font-semibold text-white">Créditos de imágenes</p>
-            <ul className="mt-3 space-y-1 text-xs text-slate-400">
-              <li>Portada: foto publicada por el grupo {NAME} en Facebook.</li>
-              {creditos.map(([lugar, autor, lic, url]) => (
-                <li key={lugar}>
-                  <a href={url} {...ext} className="hover:text-white">
-                    {lugar}
-                  </a>
-                  : {autor}, {lic}, vía Wikimedia Commons.
-                </li>
-              ))}
-            </ul>
+            <p className="mt-4 text-xs text-slate-400">Foto de portada: publicada por el grupo {NAME} en Facebook.</p>
           </div>
         </Container>
         <Container className="mt-12 border-t border-slate-800 pt-6 text-sm text-slate-500">
