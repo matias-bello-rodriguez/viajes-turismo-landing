@@ -1,3 +1,20 @@
+import {
+  Bus,
+  CalendarDays,
+  Check,
+  Droplets,
+  Grape,
+  MapPin,
+  MessageCircle,
+  MountainSnow,
+  PartyPopper,
+  Plus,
+  Soup,
+  Ticket,
+  Users,
+  Wine,
+  type LucideIcon,
+} from "lucide-react";
 import { Badge } from "./components/ui/badge";
 import { ButtonLink } from "./components/ui/button";
 import { Card, CardContent, CardDescription, CardTitle } from "./components/ui/card";
@@ -18,29 +35,29 @@ const nav = [
   ["Contacto", "#contacto"],
 ];
 
-const datos = [
-  ["1,3 mil", "miembros en el grupo"],
-  ["Desde 2022", "organizando viajes"],
-  ["$10.000", "pasajes desde"],
-  ["🇨🇱", "viajes por Chile"],
+const datos: [string, string, LucideIcon][] = [
+  ["1,3 mil", "miembros en el grupo", Users],
+  ["Desde 2022", "organizando viajes", CalendarDays],
+  ["$10.000", "pasajes desde", Ticket],
+  ["Chile", "viajes por todo el país", MapPin],
 ];
 
-type Salida = { icono: string; tipo: string; titulo: string; fecha: string; precio: string; detalles: string[] };
+type Salida = { icono: LucideIcon; tipo: string; titulo: string; fecha: string; precio: string; detalles: string[] };
 
 const salidas: Salida[] = [
-  { icono: "🏔️", tipo: "Nieve", titulo: "Nevados de Chillán", fecha: "4 de julio de 2026", precio: "$20.000", detalles: ["Salida a las 6:30 AM", "Salida desde CV Alto"] },
-  { icono: "🍲", tipo: "Fiesta costumbrista", titulo: "Estofado de San Juan, Santa Juana", fecha: "27 de junio de 2026", precio: "Consultar", detalles: ["Reservas por teléfono o WhatsApp"] },
-  { icono: "♨️", tipo: "Termas", titulo: "Termas de Manquecura", fecha: "Salida el 5 de junio de 2026", precio: "$160.000 por persona", detalles: ["Incluye hospedaje, alimentación y termas"] },
-  { icono: "🍇", tipo: "Fiesta costumbrista", titulo: "Fiesta de la Vendimia en Guarilihue", fecha: "Abril de 2026", precio: "$12.000 el pasaje", detalles: ["Artistas: Illapu", "Salida sábado a las 10:00 desde CV"] },
-  { icono: "🍶", tipo: "Fiesta costumbrista", titulo: "Fiesta de la Chicha en Florida", fecha: "4 de abril de 2026", precio: "$10.000 el pasaje", detalles: ["Salida 10:00 AM desde Lirquén", "Retorno 8:00 PM"] },
-  { icono: "♨️", tipo: "Termas", titulo: "Termas de Manquecura", fecha: "22 al 24 de agosto de 2025", precio: "$140.000", detalles: ["Una noche de estadía, dos almuerzos y una cena bailable", "Se repitió en septiembre de 2025"] },
+  { icono: MountainSnow, tipo: "Nieve", titulo: "Nevados de Chillán", fecha: "4 de julio de 2026", precio: "$20.000", detalles: ["Salida a las 6:30 AM", "Salida desde CV Alto"] },
+  { icono: Soup, tipo: "Fiesta costumbrista", titulo: "Estofado de San Juan, Santa Juana", fecha: "27 de junio de 2026", precio: "Consultar", detalles: ["Reservas por teléfono o WhatsApp"] },
+  { icono: Droplets, tipo: "Termas", titulo: "Termas de Manquecura", fecha: "Salida el 5 de junio de 2026", precio: "$160.000 por persona", detalles: ["Incluye hospedaje, alimentación y termas"] },
+  { icono: Grape, tipo: "Fiesta costumbrista", titulo: "Fiesta de la Vendimia en Guarilihue", fecha: "Abril de 2026", precio: "$12.000 el pasaje", detalles: ["Artistas: Illapu", "Salida sábado a las 10:00 desde CV"] },
+  { icono: Wine, tipo: "Fiesta costumbrista", titulo: "Fiesta de la Chicha en Florida", fecha: "4 de abril de 2026", precio: "$10.000 el pasaje", detalles: ["Salida 10:00 AM desde Lirquén", "Retorno 8:00 PM"] },
+  { icono: Droplets, tipo: "Termas", titulo: "Termas de Manquecura", fecha: "22 al 24 de agosto de 2025", precio: "$140.000", detalles: ["Una noche de estadía, dos almuerzos y una cena bailable", "Se repitió en septiembre de 2025"] },
 ];
 
 const razones = [
-  { icono: "🚌", titulo: "Viajes en bus", texto: "Paseos por el día y escapadas de fin de semana en bus de turismo." },
-  { icono: "🎉", titulo: "Fiestas costumbristas", texto: "Fiesta de la Chicha, Fiesta de la Vendimia, Estofado de San Juan y más." },
-  { icono: "♨️", titulo: "Termas y nieve", texto: "Escapadas a las Termas de Manquecura y a los Nevados de Chillán." },
-  { icono: "💬", titulo: "Reserva por WhatsApp", texto: `Consulta fechas, cupos y precios directamente al ${PHONE}.` },
+  { icono: Bus, titulo: "Viajes en bus", texto: "Paseos por el día y escapadas de fin de semana en bus de turismo." },
+  { icono: PartyPopper, titulo: "Fiestas costumbristas", texto: "Fiesta de la Chicha, Fiesta de la Vendimia, Estofado de San Juan y más." },
+  { icono: Droplets, titulo: "Termas y nieve", texto: "Escapadas a las Termas de Manquecura y a los Nevados de Chillán." },
+  { icono: MessageCircle, titulo: "Reserva por WhatsApp", texto: `Consulta fechas, cupos y precios directamente al ${PHONE}.` },
 ];
 
 const faqs = [
@@ -60,8 +77,9 @@ export default function App() {
 
       <header className="absolute inset-x-0 top-0 z-20">
         <Container className="flex h-20 items-center justify-between">
-          <a href="#" className="text-xl font-extrabold text-white">
-            🚌 {NAME}
+          <a href="#" className="flex items-center gap-2 text-xl font-extrabold text-white">
+            <Bus aria-hidden="true" className="size-6" />
+            {NAME}
           </a>
           <nav aria-label="Principal" className="hidden gap-8 md:flex">
             {nav.map(([label, href]) => (
@@ -85,13 +103,14 @@ export default function App() {
           <Container className="py-32 text-white">
             <Badge className="bg-white/20 text-white backdrop-blur">Grupo público de Facebook · 1,3 mil miembros</Badge>
             <h1 id="hero-titulo" className="mt-6 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
-              Viajes de turismo a lo largo de Chile 🇨🇱
+              Viajes de turismo a lo largo de Chile
             </h1>
             <p className="mt-6 max-w-xl text-lg text-white/90 sm:text-xl">
               Paseos en bus a fiestas costumbristas, termas y nieve. Salidas desde Lirquén y CV Alto, con pasajes desde $10.000.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <ButtonLink href={WHATSAPP_URL} {...ext} size="lg">
+                <MessageCircle aria-hidden="true" className="size-5" />
                 Reservar por WhatsApp
               </ButtonLink>
               <ButtonLink href={GROUP_URL} {...ext} size="lg" variant="outline">
@@ -103,8 +122,9 @@ export default function App() {
 
         <section aria-label="El grupo en cifras" className="border-b border-slate-200 bg-white">
           <Container className="grid grid-cols-2 gap-6 py-10 text-center md:grid-cols-4">
-            {datos.map(([valor, label]) => (
-              <div key={label}>
+            {datos.map(([valor, label, Icon]) => (
+              <div key={label} className="flex flex-col items-center">
+                <Icon aria-hidden="true" className="mb-2 size-6 text-brand-600" />
                 <p className="text-3xl font-extrabold text-brand-700">{valor}</p>
                 <p className="mt-1 text-sm text-slate-600">{label}</p>
               </div>
@@ -123,20 +143,27 @@ export default function App() {
               <li key={s.titulo + s.fecha}>
                 <Card className="flex h-full flex-col transition-shadow hover:shadow-xl">
                   <div className="flex items-center justify-between bg-linear-to-br from-brand-600 to-sun-500 px-6 py-5 text-white">
-                    <span aria-hidden="true" className="text-4xl">
-                      {s.icono}
+                    <s.icono aria-hidden="true" className="size-9" strokeWidth={1.75} />
+                    <span className="flex items-center gap-1.5 text-right text-sm font-semibold">
+                      <CalendarDays aria-hidden="true" className="size-4" />
+                      {s.fecha}
                     </span>
-                    <span className="text-right text-sm font-semibold">{s.fecha}</span>
                   </div>
                   <CardContent className="flex flex-1 flex-col">
                     <Badge className="self-start">{s.tipo}</Badge>
                     <CardTitle className="mt-3">{s.titulo}</CardTitle>
                     <ul className="mt-2 flex-1 space-y-1 text-sm text-slate-600">
                       {s.detalles.map((d) => (
-                        <li key={d}>• {d}</li>
+                        <li key={d} className="flex gap-2">
+                          <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand-600" />
+                          {d}
+                        </li>
                       ))}
                     </ul>
-                    <p className="mt-4 text-lg font-extrabold text-sun-500">{s.precio}</p>
+                    <p className="mt-4 flex items-center gap-2 text-lg font-extrabold text-sun-500">
+                      <Ticket aria-hidden="true" className="size-5" />
+                      {s.precio}
+                    </p>
                   </CardContent>
                 </Card>
               </li>
@@ -156,8 +183,8 @@ export default function App() {
               <li key={r.titulo}>
                 <Card className="h-full border-transparent">
                   <CardContent>
-                    <span aria-hidden="true" className="flex size-12 items-center justify-center rounded-xl bg-sun-500/10 text-2xl">
-                      {r.icono}
+                    <span className="flex size-12 items-center justify-center rounded-xl bg-sun-500/10 text-sun-500">
+                      <r.icono aria-hidden="true" className="size-6" />
                     </span>
                     <CardTitle className="mt-4">{r.titulo}</CardTitle>
                     <CardDescription>{r.texto}</CardDescription>
@@ -174,9 +201,7 @@ export default function App() {
               <details key={f.q} className="group rounded-2xl border border-slate-200 bg-white p-6 open:shadow-sm">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900">
                   {f.q}
-                  <span aria-hidden="true" className="text-xl text-brand-600 transition-transform group-open:rotate-45">
-                    +
-                  </span>
+                  <Plus aria-hidden="true" className="size-5 shrink-0 text-brand-600 transition-transform group-open:rotate-45" />
                 </summary>
                 <p className="mt-4 text-slate-600">{f.a}</p>
               </details>
@@ -194,6 +219,7 @@ export default function App() {
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <ButtonLink href={WHATSAPP_URL} {...ext} size="lg" variant="secondary">
+                <MessageCircle aria-hidden="true" className="size-5" />
                 Escribir por WhatsApp
               </ButtonLink>
               <ButtonLink href={GROUP_URL} {...ext} size="lg" variant="outline">
@@ -207,8 +233,11 @@ export default function App() {
       <footer className="bg-slate-900 py-14 text-slate-300">
         <Container className="grid gap-10 md:grid-cols-3">
           <div>
-            <p className="text-xl font-extrabold text-white">🚌 {NAME}</p>
-            <p className="mt-3 text-sm">Viajes de turismo a lo largo de Chile 🇨🇱. Grupo público de Facebook creado en marzo de 2022.</p>
+            <p className="flex items-center gap-2 text-xl font-extrabold text-white">
+              <Bus aria-hidden="true" className="size-6" />
+              {NAME}
+            </p>
+            <p className="mt-3 text-sm">Viajes de turismo a lo largo de Chile. Grupo público de Facebook creado en marzo de 2022.</p>
           </div>
           <nav aria-label="Pie de página">
             <p className="font-semibold text-white">Secciones</p>
@@ -226,12 +255,14 @@ export default function App() {
             <p className="font-semibold text-white">Contacto</p>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <a href={WHATSAPP_URL} {...ext} className="hover:text-white">
+                <a href={WHATSAPP_URL} {...ext} className="flex items-center gap-2 hover:text-white">
+                  <MessageCircle aria-hidden="true" className="size-4" />
                   WhatsApp: {PHONE}
                 </a>
               </li>
               <li>
-                <a href={GROUP_URL} {...ext} className="hover:text-white">
+                <a href={GROUP_URL} {...ext} className="flex items-center gap-2 hover:text-white">
+                  <Users aria-hidden="true" className="size-4" />
                   Grupo de Facebook
                 </a>
               </li>
