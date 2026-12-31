@@ -4,69 +4,122 @@ import {
   Check,
   Droplets,
   Grape,
-  MapPin,
   MessageCircle,
   MountainSnow,
   PartyPopper,
+  Phone,
   Plus,
   Soup,
-  Ticket,
-  Users,
   Wine,
   type LucideIcon,
 } from "lucide-react";
 import { Badge } from "./components/ui/badge";
 import { ButtonLink } from "./components/ui/button";
-import { Card, CardContent, CardDescription, CardTitle } from "./components/ui/card";
+import { Card, CardContent, CardTitle } from "./components/ui/card";
 import { Container, Section } from "./components/ui/section";
+import { creditos, fotos, licenciaUrl } from "./fotos";
 
-// All data below comes from the organizer's own posts in the public Facebook group (read 2026-12-31).
-const GROUP_URL = "https://www.facebook.com/groups/1383047322196601/";
+// Trips, prices and contact come from the organizer's own published posts (read 2026-12-31).
 const NAME = "Viajes Turismo S.C.";
-const PHONE = "+56 9 8697 9736"; // "Reservas al" on the organizer's Nevados de Chillán flyer
-const WHATSAPP_URL = `https://wa.me/56986979736?text=${encodeURIComponent("Hola, quiero consultar por las próximas salidas de Viajes Turismo S.C.")}`;
+const PHONE = "+56 9 8697 9736";
+const wa = (text: string) => `https://wa.me/56986979736?text=${encodeURIComponent(text)}`;
+const WHATSAPP_URL = wa(`Hola, quiero consultar por las próximas salidas de ${NAME}.`);
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 const nav = [
   ["Salidas", "#salidas"],
-  ["Nosotros", "#nosotros"],
+  ["Paseos", "#paseos"],
   ["Preguntas", "#faq"],
-  ["Contacto", "#contacto"],
 ];
 
-const datos: [string, string, LucideIcon][] = [
-  ["1,3 mil", "miembros en el grupo", Users],
-  ["Desde 2022", "organizando viajes", CalendarDays],
-  ["$10.000", "pasajes desde", Ticket],
-  ["Chile", "viajes por todo el país", MapPin],
-];
-
-type Salida = { icono: LucideIcon; tipo: string; titulo: string; fecha: string; precio: string; detalles: string[] };
+type Salida = {
+  icono: LucideIcon;
+  foto: keyof typeof fotos;
+  tipo: string;
+  titulo: string;
+  fecha: string;
+  precio: string;
+  detalles: string[];
+};
 
 const salidas: Salida[] = [
-  { icono: MountainSnow, tipo: "Nieve", titulo: "Nevados de Chillán", fecha: "4 de julio de 2026", precio: "$20.000", detalles: ["Salida a las 6:30 AM", "Salida desde CV Alto"] },
-  { icono: Soup, tipo: "Fiesta costumbrista", titulo: "Estofado de San Juan, Santa Juana", fecha: "27 de junio de 2026", precio: "Consultar", detalles: ["Reservas por teléfono o WhatsApp"] },
-  { icono: Droplets, tipo: "Termas", titulo: "Termas de Manquecura", fecha: "Salida el 5 de junio de 2026", precio: "$160.000 por persona", detalles: ["Incluye hospedaje, alimentación y termas"] },
-  { icono: Grape, tipo: "Fiesta costumbrista", titulo: "Fiesta de la Vendimia en Guarilihue", fecha: "Abril de 2026", precio: "$12.000 el pasaje", detalles: ["Artistas: Illapu", "Salida sábado a las 10:00 desde CV"] },
-  { icono: Wine, tipo: "Fiesta costumbrista", titulo: "Fiesta de la Chicha en Florida", fecha: "4 de abril de 2026", precio: "$10.000 el pasaje", detalles: ["Salida 10:00 AM desde Lirquén", "Retorno 8:00 PM"] },
-  { icono: Droplets, tipo: "Termas", titulo: "Termas de Manquecura", fecha: "22 al 24 de agosto de 2025", precio: "$140.000", detalles: ["Una noche de estadía, dos almuerzos y una cena bailable", "Se repitió en septiembre de 2025"] },
+  { icono: MountainSnow, foto: "nevados", tipo: "Nieve", titulo: "Nevados de Chillán", fecha: "4 de julio de 2026", precio: "$20.000", detalles: ["Salida a las 6:30 AM", "Salida desde CV Alto"] },
+  { icono: Soup, foto: "estofado", tipo: "Fiesta costumbrista", titulo: "Estofado de San Juan, Santa Juana", fecha: "27 de junio de 2026", precio: "Precio por confirmar", detalles: ["Reservas por teléfono o WhatsApp"] },
+  { icono: Droplets, foto: "termas", tipo: "Termas", titulo: "Termas de Manquecura", fecha: "Salida el 5 de junio de 2026", precio: "$160.000 por persona", detalles: ["Incluye hospedaje, alimentación y termas"] },
+  { icono: Grape, foto: "vendimia", tipo: "Fiesta costumbrista", titulo: "Fiesta de la Vendimia en Guarilihue", fecha: "Abril de 2026", precio: "$12.000 el pasaje", detalles: ["Artistas: Illapu", "Salida sábado a las 10:00 desde CV"] },
+  { icono: Wine, foto: "chicha", tipo: "Fiesta costumbrista", titulo: "Fiesta de la Chicha en Florida", fecha: "4 de abril de 2026", precio: "$10.000 el pasaje", detalles: ["Salida 10:00 AM desde Lirquén", "Retorno 8:00 PM"] },
+  { icono: Droplets, foto: "termas", tipo: "Termas", titulo: "Termas de Manquecura", fecha: "22 al 24 de agosto de 2025", precio: "$140.000", detalles: ["Una noche de estadía, dos almuerzos y una cena bailable", "Se repitió en septiembre de 2025"] },
+];
+
+const paseos: { foto: keyof typeof fotos; texto: string; grande?: boolean }[] = [
+  { foto: "sur", texto: "Lagos y volcanes del sur", grande: true },
+  { foto: "viajeros", texto: "Viajando juntos" },
+  { foto: "campo", texto: "Campo chileno" },
+  { foto: "termas", texto: "Termas" },
+  { foto: "vendimia", texto: "Viñedos y vendimia" },
 ];
 
 const razones = [
-  { icono: Bus, titulo: "Viajes en bus", texto: "Paseos por el día y escapadas de fin de semana en bus de turismo." },
+  { icono: Bus, titulo: "En bus de turismo", texto: "Viajas cómodo y sin preocuparte de manejar ni estacionar." },
   { icono: PartyPopper, titulo: "Fiestas costumbristas", texto: "Fiesta de la Chicha, Fiesta de la Vendimia, Estofado de San Juan y más." },
-  { icono: Droplets, titulo: "Termas y nieve", texto: "Escapadas a las Termas de Manquecura y a los Nevados de Chillán." },
-  { icono: MessageCircle, titulo: "Reserva por WhatsApp", texto: `Consulta fechas, cupos y precios directamente al ${PHONE}.` },
+  { icono: Droplets, titulo: "Termas y nieve", texto: "Escapadas con alojamiento y comidas incluidas." },
+  { icono: MessageCircle, titulo: "Reserva por WhatsApp", texto: `Consulta fechas, cupos y precios al ${PHONE}.` },
 ];
 
 const faqs = [
-  { q: "¿Cómo reservo un viaje?", a: `Escríbenos por WhatsApp al ${PHONE} o deja tu consulta en el grupo de Facebook.` },
-  { q: "¿Desde dónde salen los viajes?", a: "Depende de cada salida. En los viajes publicados, las salidas han sido desde Lirquén y desde CV Alto." },
+  { q: "¿Cómo reservo un viaje?", a: `Escríbenos por WhatsApp al ${PHONE} con el viaje que te interesa y te confirmamos cupos y forma de pago.` },
+  { q: "¿Desde dónde salen los viajes?", a: "Depende de cada salida. En los últimos viajes, las salidas han sido desde Lirquén y desde CV Alto." },
   { q: "¿Cuánto cuestan?", a: "Los pasajes a fiestas costumbristas han costado entre $10.000 y $12.000, la nieve $20.000 y las escapadas a termas con alojamiento y comidas entre $140.000 y $160.000 por persona." },
-  { q: "¿Dónde veo las próximas salidas?", a: "Se publican en el grupo de Facebook. También puedes consultar por WhatsApp." },
-  { q: "¿Tiene costo unirse al grupo?", a: "No. Es un grupo público de Facebook: cualquier persona puede ver lo que se publica y unirse gratis." },
+  { q: "¿Cómo me entero de las próximas salidas?", a: "Escríbenos por WhatsApp y te contamos qué viajes vienen, con fechas y precios." },
 ];
+
+function Ticket({ s }: { s: Salida }) {
+  const foto = fotos[s.foto];
+  return (
+    <Card className="relative flex h-full flex-col border-0 shadow-[0_1px_0_rgb(16_36_27/0.08),0_12px_30px_-18px_rgb(16_36_27/0.45)]">
+      <div className="relative h-48">
+        <img src={foto.src} alt={foto.alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-linear-to-t from-brand-900/90 via-brand-900/35 to-brand-900/10" />
+        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between px-6 pb-4 text-white">
+          <s.icono aria-hidden="true" className="size-8" strokeWidth={1.75} />
+          <span className="flex items-center gap-1.5 text-sm font-semibold">
+            <CalendarDays aria-hidden="true" className="size-4" />
+            {s.fecha}
+          </span>
+        </div>
+      </div>
+      <CardContent className="flex flex-1 flex-col">
+        <Badge className="self-start">{s.tipo}</Badge>
+        <CardTitle className="display mt-3 text-2xl">{s.titulo}</CardTitle>
+        <ul className="mt-3 flex-1 space-y-1.5 text-sm text-slate-600">
+          {s.detalles.map((d) => (
+            <li key={d} className="flex gap-2">
+              <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand-500" />
+              {d}
+            </li>
+          ))}
+        </ul>
+      </CardContent>
+      {/* Perforated tear line: the card is a bus ticket, the stub holds the fare. */}
+      <div aria-hidden="true" className="relative mx-6 border-t-2 border-dashed border-slate-200">
+        <span className="absolute -left-9 -top-3 size-6 rounded-full bg-niebla" />
+        <span className="absolute -right-9 -top-3 size-6 rounded-full bg-niebla" />
+      </div>
+      <div className="flex items-center justify-between gap-4 px-6 py-4">
+        <p className="display text-2xl text-copihue">{s.precio}</p>
+        <a
+          href={wa(`Hola, quiero consultar por el viaje "${s.titulo}".`)}
+          {...ext}
+          className="inline-flex items-center gap-1.5 rounded-full text-sm font-semibold text-brand-600 hover:text-brand-900 hover:underline"
+        >
+          <MessageCircle aria-hidden="true" className="size-4" />
+          Consultar
+        </a>
+      </div>
+    </Card>
+  );
+}
 
 export default function App() {
   return (
@@ -76,202 +129,186 @@ export default function App() {
       </a>
 
       <header className="absolute inset-x-0 top-0 z-20">
-        <Container className="flex h-20 items-center justify-between">
-          <a href="#" className="flex items-center gap-2 text-xl font-extrabold text-white">
-            <Bus aria-hidden="true" className="size-6" />
+        <Container className="flex h-20 items-center justify-between gap-6">
+          <a href="#" className="flex items-center gap-2 text-lg font-bold text-white">
+            <Bus aria-hidden="true" className="size-6 text-sun-400" />
             {NAME}
           </a>
           <nav aria-label="Principal" className="hidden gap-8 md:flex">
             {nav.map(([label, href]) => (
-              <a key={href} href={href} className="text-sm font-medium text-white/90 hover:text-white">
+              <a key={href} href={href} className="text-sm font-medium text-white/85 hover:text-white">
                 {label}
               </a>
             ))}
           </nav>
-          <ButtonLink href={GROUP_URL} {...ext} size="sm" variant="secondary">
-            Únete al grupo
+          <ButtonLink href={WHATSAPP_URL} {...ext} size="sm" aria-label="Reservar por WhatsApp">
+            <MessageCircle aria-hidden="true" className="size-4" />
+            <span className="hidden sm:inline">Reservar</span>
           </ButtonLink>
         </Container>
       </header>
 
       <main id="contenido">
-        <section
-          aria-labelledby="hero-titulo"
-          className="relative flex min-h-[90vh] items-center bg-brand-700 bg-cover bg-center"
-          style={{ backgroundImage: "linear-gradient(to right, rgb(15 23 42 / .85), rgb(15 23 42 / .35)), url(/img/portada-grupo.jpg)" }}
-        >
-          <Container className="py-32 text-white">
-            <Badge className="bg-white/20 text-white backdrop-blur">Grupo público de Facebook · 1,3 mil miembros</Badge>
-            <h1 id="hero-titulo" className="mt-6 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
-              Viajes de turismo a lo largo de Chile
+        <section aria-labelledby="hero-titulo" className="relative isolate flex min-h-[92vh] items-end overflow-hidden bg-brand-900 text-white">
+          <img
+            src={fotos.portada.src}
+            alt={fotos.portada.alt}
+            fetchPriority="high"
+            className="absolute inset-0 -z-10 h-full w-full object-cover object-[60%_center]"
+          />
+          <div className="absolute inset-0 -z-10 bg-linear-to-tr from-brand-900 via-brand-900/70 to-brand-900/10" />
+          <Container className="pb-20 pt-40 sm:pb-28">
+            <h1 id="hero-titulo" className="display max-w-4xl text-6xl sm:text-8xl lg:text-9xl">
+              <span className="rise block">Viajes de turismo</span>
+              <span className="rise block text-sun-400 [animation-delay:120ms]">a lo largo de Chile</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-white/90 sm:text-xl">
-              Paseos en bus a fiestas costumbristas, termas y nieve. Salidas desde Lirquén y CV Alto, con pasajes desde $10.000.
+            <p className="rise mt-8 max-w-xl text-lg text-white/85 [animation-delay:240ms] sm:text-xl">
+              Paseos en bus a fiestas costumbristas, termas y nieve, con salida desde Lirquén y CV Alto. Pasajes desde $10.000.
             </p>
-            <div className="mt-10 flex flex-wrap gap-4">
+            <div className="rise mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 [animation-delay:360ms]">
               <ButtonLink href={WHATSAPP_URL} {...ext} size="lg">
                 <MessageCircle aria-hidden="true" className="size-5" />
                 Reservar por WhatsApp
               </ButtonLink>
-              <ButtonLink href={GROUP_URL} {...ext} size="lg" variant="outline">
-                Únete al grupo
-              </ButtonLink>
+              <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="flex items-center gap-2 font-semibold text-white/90 hover:text-white">
+                <Phone aria-hidden="true" className="size-5 text-sun-400" />
+                {PHONE}
+              </a>
             </div>
-          </Container>
-        </section>
-
-        <section aria-label="El grupo en cifras" className="border-b border-slate-200 bg-white">
-          <Container className="grid grid-cols-2 gap-6 py-10 text-center md:grid-cols-4">
-            {datos.map(([valor, label, Icon]) => (
-              <div key={label} className="flex flex-col items-center">
-                <Icon aria-hidden="true" className="mb-2 size-6 text-brand-600" />
-                <p className="text-3xl font-extrabold text-brand-700">{valor}</p>
-                <p className="mt-1 text-sm text-slate-600">{label}</p>
-              </div>
-            ))}
           </Container>
         </section>
 
         <Section
           id="salidas"
-          eyebrow="Salidas recientes"
-          title="Nuestros últimos viajes"
-          subtitle="Viajes publicados en el grupo en 2025 y 2026. Para las próximas fechas y precios vigentes, consulta por WhatsApp o en el grupo."
+          title="Salidas recientes"
+          subtitle="Estos son los últimos viajes que hemos hecho. Escríbenos para conocer las próximas fechas y precios."
+          className="bg-niebla text-ink"
         >
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {salidas.map((s) => (
               <li key={s.titulo + s.fecha}>
-                <Card className="flex h-full flex-col transition-shadow hover:shadow-xl">
-                  <div className="flex items-center justify-between bg-linear-to-br from-brand-600 to-sun-500 px-6 py-5 text-white">
-                    <s.icono aria-hidden="true" className="size-9" strokeWidth={1.75} />
-                    <span className="flex items-center gap-1.5 text-right text-sm font-semibold">
-                      <CalendarDays aria-hidden="true" className="size-4" />
-                      {s.fecha}
-                    </span>
-                  </div>
-                  <CardContent className="flex flex-1 flex-col">
-                    <Badge className="self-start">{s.tipo}</Badge>
-                    <CardTitle className="mt-3">{s.titulo}</CardTitle>
-                    <ul className="mt-2 flex-1 space-y-1 text-sm text-slate-600">
-                      {s.detalles.map((d) => (
-                        <li key={d} className="flex gap-2">
-                          <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-brand-600" />
-                          {d}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mt-4 flex items-center gap-2 text-lg font-extrabold text-sun-500">
-                      <Ticket aria-hidden="true" className="size-5" />
-                      {s.precio}
-                    </p>
-                  </CardContent>
-                </Card>
+                <Ticket s={s} />
               </li>
             ))}
           </ul>
         </Section>
 
-        <Section
-          id="nosotros"
-          eyebrow="Nosotros"
-          title={`¿Por qué viajar con ${NAME}?`}
-          subtitle="Una comunidad de viajeros que se organiza en el grupo desde marzo de 2022."
-          className="bg-brand-50"
-        >
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <Section id="paseos" title="Así son nuestros paseos" subtitle="Viajamos en bus de turismo por el centro y sur de Chile, siempre acompañados." className="bg-white text-ink">
+          <ul className="grid auto-rows-[180px] grid-cols-2 gap-3 md:auto-rows-[230px] md:grid-cols-4">
+            {paseos.map((p) => {
+              const f = fotos[p.foto];
+              return (
+                <li key={p.foto} className={p.grande ? "col-span-2 row-span-2" : ""}>
+                  <figure className="relative h-full overflow-hidden rounded-xl bg-brand-100">
+                    <img src={f.src} alt={f.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                    <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-brand-900/85 to-transparent px-4 pb-3 pt-10 text-sm font-semibold text-white">
+                      {p.texto}
+                    </figcaption>
+                  </figure>
+                </li>
+              );
+            })}
+          </ul>
+        </Section>
+
+        <Section id="nosotros" title="Por qué viajar con nosotros" className="bg-brand-900 text-white">
+          <ul className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {razones.map((r) => (
               <li key={r.titulo}>
-                <Card className="h-full border-transparent">
-                  <CardContent>
-                    <span className="flex size-12 items-center justify-center rounded-xl bg-sun-500/10 text-sun-500">
-                      <r.icono aria-hidden="true" className="size-6" />
-                    </span>
-                    <CardTitle className="mt-4">{r.titulo}</CardTitle>
-                    <CardDescription>{r.texto}</CardDescription>
-                  </CardContent>
-                </Card>
+                <r.icono aria-hidden="true" className="size-8 text-sun-400" strokeWidth={1.75} />
+                <h3 className="mt-4 text-lg font-bold">{r.titulo}</h3>
+                <p className="mt-2 text-white/75">{r.texto}</p>
               </li>
             ))}
           </ul>
         </Section>
 
-        <Section id="faq" eyebrow="FAQ" title="Preguntas frecuentes" className="bg-slate-50">
-          <div className="mx-auto max-w-3xl space-y-4">
+        <Section id="faq" title="Preguntas frecuentes" className="bg-niebla text-ink">
+          <div className="max-w-3xl divide-y divide-slate-300 border-y border-slate-300">
             {faqs.map((f) => (
-              <details key={f.q} className="group rounded-2xl border border-slate-200 bg-white p-6 open:shadow-sm">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900">
+              <details key={f.q} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">
                   {f.q}
                   <Plus aria-hidden="true" className="size-5 shrink-0 text-brand-600 transition-transform group-open:rotate-45" />
                 </summary>
-                <p className="mt-4 text-slate-600">{f.a}</p>
+                <p className="mt-3 max-w-2xl text-slate-700">{f.a}</p>
               </details>
             ))}
           </div>
         </Section>
 
-        <section id="contacto" aria-labelledby="cta-titulo" className="bg-linear-to-r from-brand-600 to-sun-500 py-20 text-center text-white">
-          <Container>
-            <h2 id="cta-titulo" className="text-3xl font-extrabold sm:text-4xl">
-              ¿Te sumas al próximo viaje?
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-lg text-white/90">
-              Reserva tu cupo por WhatsApp al <strong>{PHONE}</strong> o síguenos en el grupo para ver las nuevas salidas.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <ButtonLink href={WHATSAPP_URL} {...ext} size="lg" variant="secondary">
-                <MessageCircle aria-hidden="true" className="size-5" />
-                Escribir por WhatsApp
-              </ButtonLink>
-              <ButtonLink href={GROUP_URL} {...ext} size="lg" variant="outline">
-                Únete al grupo
-              </ButtonLink>
+        <section id="contacto" aria-labelledby="cta-titulo" className="bg-sun-400 py-20 text-brand-900">
+          <Container className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+            <div>
+              <h2 id="cta-titulo" className="display text-5xl sm:text-7xl">
+                ¿Te sumas al próximo viaje?
+              </h2>
+              <p className="mt-4 max-w-xl text-lg">
+                Reserva tu cupo por WhatsApp al <strong>{PHONE}</strong>.
+              </p>
             </div>
+            <ButtonLink href={WHATSAPP_URL} {...ext} size="lg" variant="dark" className="shrink-0">
+              <MessageCircle aria-hidden="true" className="size-5" />
+              Escribir por WhatsApp
+            </ButtonLink>
           </Container>
         </section>
       </main>
 
-      <footer className="bg-slate-900 py-14 text-slate-300">
+      <footer className="bg-brand-900 py-14 text-white/75">
         <Container className="grid gap-10 md:grid-cols-3">
           <div>
-            <p className="flex items-center gap-2 text-xl font-extrabold text-white">
-              <Bus aria-hidden="true" className="size-6" />
+            <p className="flex items-center gap-2 text-lg font-bold text-white">
+              <Bus aria-hidden="true" className="size-6 text-sun-400" />
               {NAME}
             </p>
-            <p className="mt-3 text-sm">Viajes de turismo a lo largo de Chile. Grupo público de Facebook creado en marzo de 2022.</p>
+            <p className="mt-3 text-sm">Viajes de turismo a lo largo de Chile. Paseos en bus a fiestas costumbristas, termas y nieve.</p>
           </div>
-          <nav aria-label="Pie de página">
-            <p className="font-semibold text-white">Secciones</p>
-            <ul className="mt-3 space-y-2 text-sm">
-              {nav.map(([label, href]) => (
-                <li key={href}>
-                  <a href={href} className="hover:text-white">
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
           <div>
             <p className="font-semibold text-white">Contacto</p>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <a href={WHATSAPP_URL} {...ext} className="flex items-center gap-2 hover:text-white">
                   <MessageCircle aria-hidden="true" className="size-4" />
-                  WhatsApp: {PHONE}
+                  WhatsApp {PHONE}
                 </a>
               </li>
               <li>
-                <a href={GROUP_URL} {...ext} className="flex items-center gap-2 hover:text-white">
-                  <Users aria-hidden="true" className="size-4" />
-                  Grupo de Facebook
+                <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="flex items-center gap-2 hover:text-white">
+                  <Phone aria-hidden="true" className="size-4" />
+                  Llamar al {PHONE}
                 </a>
               </li>
             </ul>
-            <p className="mt-4 text-xs text-slate-400">Foto de portada: publicada por el grupo {NAME} en Facebook.</p>
+          </div>
+          <div>
+            <p className="font-semibold text-white">Créditos de fotos</p>
+            <ul className="mt-3 space-y-1 text-xs text-white/60">
+              {creditos.map((c) => (
+                <li key={c.que}>
+                  {c.url ? (
+                    <a href={c.url} {...ext} className="underline decoration-white/30 hover:text-white">
+                      {c.que}
+                    </a>
+                  ) : (
+                    c.que
+                  )}
+                  : {c.autor}
+                  {c.licencia && (
+                    <>
+                      ,{" "}
+                      <a href={licenciaUrl(c.licencia)} {...ext} className="underline decoration-white/30 hover:text-white">
+                        {c.licencia}
+                      </a>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
         </Container>
-        <Container className="mt-12 border-t border-slate-800 pt-6 text-sm text-slate-500">
-          © {new Date().getFullYear()} {NAME}. Sitio no afiliado a Meta Platforms, Inc.
+        <Container className="mt-12 border-t border-white/10 pt-6 text-sm text-white/50">
+          © {new Date().getFullYear()} {NAME}
         </Container>
       </footer>
     </>

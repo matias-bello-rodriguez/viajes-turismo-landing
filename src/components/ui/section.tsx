@@ -14,12 +14,12 @@ export function Section({ id, eyebrow, title, subtitle, className, children, ...
     <section id={id} aria-labelledby={headingId} className={cn("py-20 sm:py-24", className)} {...p}>
       <Container>
         {title && (
-          <header className="mx-auto mb-12 max-w-2xl text-center">
-            {eyebrow && <Badge>{eyebrow}</Badge>}
-            <h2 id={headingId} className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          <header className="mb-12 max-w-2xl">
+            {eyebrow && <Badge className="mb-4">{eyebrow}</Badge>}
+            <h2 id={headingId} className="display text-4xl text-current sm:text-6xl">
               {title}
             </h2>
-            {subtitle && <p className="mt-4 text-lg text-slate-600">{subtitle}</p>}
+            {subtitle && <p className="mt-4 text-lg opacity-80">{subtitle}</p>}
           </header>
         )}
         {children}
